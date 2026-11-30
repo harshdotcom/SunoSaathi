@@ -147,7 +147,7 @@ export function createApp({ dataFile, generate = createLlm() } = {}) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try { process.loadEnvFile(path.resolve(import.meta.dirname, '../.env.local')); } catch { /* optional */ }
-  const { server, generate } = createApp({ dataFile: path.resolve(import.meta.dirname, 'data.json') });
+  const { server, generate } = createApp({ dataFile: process.env.DATA_FILE || path.resolve(import.meta.dirname, 'data.json') });
   const port = Number(process.env.PORT || 8787);
   server.listen(port, '0.0.0.0', () => console.log(`SunoSaathi local backend on :${port}\nLanguage model: ${generate.mode}`));
 }

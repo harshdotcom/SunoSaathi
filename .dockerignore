@@ -1,0 +1,12 @@
+node_modules
+dist
+video
+docs
+.git
+.github
+.env*
+!.env.example
+server/data.json
+functions/node_modules
+*.log
+tsconfig.tsbuildinfo

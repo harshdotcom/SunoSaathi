@@ -163,7 +163,18 @@ Open the staff desk at **http://\<your-LAN-IP\>:5173/staff** (use the network ad
 
 Then: install **Wispr Flow**, click **Dictate with Flow**, press your Flow shortcut and speak.
 
-### Configuration (`.env.local`)
+### Run with Docker
+
+```bash
+cp .env.example .env           # optional: add an LLM key, change WEB_PORT
+docker compose up --build      # UI + backend, no Node install needed
+```
+
+Open **http://\<your-LAN-IP\>:8080/staff**. nginx serves the UI and proxies `/api` (including the live stream) to the backend; conversations are kept in the `sunosaathi-data` volume and still expire after 24 hours. Stop with `docker compose down` (add `-v` to delete the data).
+
+> The Docker setup has not been run yet on the author's machine (Docker was not installed). If a build step fails, please open an issue.
+
+### Configuration (`.env.local`, or `.env` for Docker)
 
 | Variable | Default | Purpose |
 |---|---|---|
