@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "test": "node shared/validation.test.mjs && node shared/review.test.mjs && node tests/backend.test.mjs",
+    "test": "node shared/validation.test.mjs && node shared/review.test.mjs && node tests/backend.test.mjs && node tests/server.test.mjs",
     "build:browser": "node scripts/build-browser.mjs",
-    "preview": "node scripts/serve.mjs"
+    "preview": "node scripts/serve.mjs",
+    "demo": "node scripts/demo.mjs",
+    "server": "node server/index.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

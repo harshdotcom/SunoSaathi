@@ -4,3 +4,10 @@ dist/
 !.env.example
 functions/lib/
 *.log
+server/data.json
+video/node_modules/
+video/raw/
+video/out/
+video/shots/
+video/public/*.webm
+tsconfig.tsbuildinfo

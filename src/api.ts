@@ -1,31 +1,31 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously } from 'firebase/auth';
-import { getDatabase } from 'firebase/database';
-import { getFunctions, httpsCallable } from 'firebase/functions';
-const env = (import.meta as any).env;
-export const configured = Boolean(env.VITE_FIREBASE_API_KEY && env.VITE_FIREBASE_DATABASE_URL && env.VITE_FIREBASE_PROJECT_ID);
-const app = configured ? initializeApp({
-  apiKey: env.VITE_FIREBASE_API_KEY,
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
-  databaseURL: env.VITE_FIREBASE_DATABASE_URL,
-  projectId: env.VITE_FIREBASE_PROJECT_ID
-}) : null;
-export const database = app ? getDatabase(app) : null;
-export const auth = app ? getAuth(app) : null;
-let pendingLogin: ReturnType<typeof signInAnonymously> | null = null;
-export async function login() {
-  if (!auth) throw new Error('Firebase configuration is required.');
-  if (auth.currentUser) return auth.currentUser;
-  pendingLogin ??= signInAnonymously(auth);
-  try {
-    return (await pendingLogin).user;
-  } finally {
-    pendingLogin = null;
+// Local backend client (replaces Firebase Auth + callable Functions for the offline demo).
+export const configured = true;
+export const database = {} as object;
+const KEY = 'sunosaathi-uid';
+// One identity per browser tab, so staff and customer can be two tabs of the same browser.
+export function uid(): string {
+  let value = sessionStorage.getItem(KEY);
+  if (!value) {
+    value = crypto.randomUUID();
+    sessionStorage.setItem(KEY, value);
   }
+  return value;
+}
+export async function login() {
+  return { uid: uid() };
 }
 export async function call<T = any>(name: string, data: object): Promise<T> {
-  if (!app) throw new Error('Firebase configuration is required.');
-  await login();
-  const result = await httpsCallable(getFunctions(app, env.VITE_FUNCTIONS_REGION || 'asia-southeast1'), name)(data);
-  return result.data as T;
+  let response: Response;
+  try {
+    response = await fetch(`/api/call/${name}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-uid': uid() },
+      body: JSON.stringify({ data })
+    });
+  } catch {
+    throw new Error('Cannot reach the server. Check your connection.');
+  }
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error?.message || 'Please try again.');
+  return body.result as T;
 }

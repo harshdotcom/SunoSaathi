@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QRCodeSVG } from 'qrcode.react';
-import { Mic, Send, Check, Moon, Sun, Volume2, Download, Share2, Pencil, X, MessageCircle, Link, Square, Hand, RefreshCw } from 'lucide-react';
-import { ref, onValue, onDisconnect, set, remove, push, query, orderByChild, limitToLast } from 'firebase/database';
+import { Mic, Send, Check, Moon, Sun, Volume2, Download, Share2, Pencil, X, MessageCircle, Link, Square, Hand, RefreshCw, House } from 'lucide-react';
+import { ref, onValue, onDisconnect, set, remove, push, query, orderByChild, limitToLast } from './localdb';
 import { get, set as cacheSet } from 'idb-keyval';
 import { call, configured, database, login } from './api';
 import { replies, numberPattern } from '../shared/validation.mjs';
 import { reviewDelivery } from '../shared/review.mjs';
+import { Home } from './Home';
+import { href, route } from './paths';
 import './style.css';
 type Message = {
   id: string;
@@ -18,8 +20,8 @@ type Message = {
   language: string;
   parentId?: string;
 };
-const customer = location.pathname.startsWith('/join/');
-const initialSid = customer ? location.pathname.split('/')[2] : sessionStorage.getItem('sunosaathi-session') || '';
+const customer = route().startsWith('/join/');
+const initialSid = customer ? route().split('/')[2] : sessionStorage.getItem('sunosaathi-session') || '';
 const invite = new URLSearchParams(location.hash.slice(1)).get('invite');
 const uid = () => crypto.randomUUID();
 function readPending() {
@@ -183,7 +185,7 @@ function App() {
       const value = await call('createSession', {
         language
       });
-      const url = `${location.origin}/join/${value.sid}#invite=${value.invite}`;
+      const url = `${location.origin}${href('/join/')}${value.sid}#invite=${value.invite}`;
       setJoinUrl(url);
       setSid(value.sid);
       sessionStorage.setItem('sunosaathi-session', value.sid);
@@ -384,7 +386,7 @@ function App() {
     URL.revokeObjectURL(url);
   }
   return <div className={`app ${customer ? 'customer' : ''} ${flash ? 'flash' : ''}`}>
-    <header><a className="brand" href="/staff"><span className="brand-icon"><MessageCircle size={25} /></span><span>SunoSaathi<small>{customer ? 'आपकी बात, आपका साथ' : 'A clearer conversation'}</small></span></a><div className="header-actions"><span className="role">{customer ? 'Customer' : 'Staff desk'}</span><button className="icon-button" onClick={() => setDark(!dark)} aria-label="Toggle dark mode">{dark ? <Sun /> : <Moon />}</button></div></header>
+    <header><a className="brand" href={href('/staff')}><span className="brand-icon"><MessageCircle size={25} /></span><span>SunoSaathi<small>{customer ? 'आपकी बात, आपका साथ' : 'A clearer conversation'}</small></span></a><div className="header-actions">{!customer && <a className="home-link" href={href('/')}><House />Home</a>}<span className="role">{customer ? 'Customer' : 'Staff desk'}</span><button className="icon-button" onClick={() => setDark(!dark)} aria-label="Toggle dark mode">{dark ? <Sun /> : <Moon />}</button></div></header>
     <main>
       <div className="intro"><div><p className="eyebrow">{customer ? t('YOUR CONVERSATION', 'आपकी बातचीत') : 'CONVERSATION DESK'}</p><h1>{customer ? t('Read. Reply. Be understood.', 'पढ़ें। जवाब दें। बात करें।') : 'Every conversation matters.'}</h1><p>{customer ? t('Choose your words. We will speak for you.', 'अपना जवाब लिखें। हम बोलकर बताएँगे।') : 'Speak naturally. Give your customer time to read and reply.'}</p></div>{sid && <span className={`connection ${connected ? 'connected' : ''}`}><span />{connected ? t('Connected', 'जुड़े हैं') : online && !everConnected.current ? t('Waiting for connection', 'जुड़ने का इंतज़ार') : t('Reconnecting...', 'फिर जुड़ रहे हैं...')}</span>}</div>
       {!configured && <div className="notice"><strong>Connect Firebase to start live conversations.</strong><p>This build needs the Firebase settings in .env and deployed Cloud Functions. The project README contains the setup steps.</p></div>}
@@ -431,9 +433,9 @@ function App() {
           })}><Check />{t('End and save summary', 'समाप्त करें और सारांश सहेजें')}</button>}{!customer && session.state === 'ended' && <button onClick={() => {
             sessionStorage.removeItem('sunosaathi-session');
             sessionStorage.removeItem('sunosaathi-invite');
-            location.assign('/staff');
+            location.assign(href('/staff'));
           }}><RefreshCw />New conversation</button>}</div></footer>}
     </main>
   </div>;
 }
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(route() === '/' ? <Home /> : <App />);

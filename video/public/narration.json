@@ -1,0 +1,100 @@
+[
+ {
+  "id": "intro",
+  "at": "intro",
+  "delay": 300,
+  "voice": "narrator",
+  "text": "SunoSaathi. Clear conversations with Deaf and hard-of-hearing customers."
+ },
+ {
+  "id": "home",
+  "at": "home",
+  "delay": 400,
+  "voice": "narrator",
+  "text": "A conversation desk for counters, clinics and service desks."
+ },
+ {
+  "id": "desk",
+  "at": "desk",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "Staff start a private session."
+ },
+ {
+  "id": "qr",
+  "at": "qr",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "A QR code invites the customer. No app, no sign-up."
+ },
+ {
+  "id": "scan",
+  "at": "scan",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "The customer scans it with their phone camera, picks a language, and they are paired."
+ },
+ {
+  "id": "speak",
+  "at": "speak",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "Staff just speak, with three seconds to edit or cancel."
+ },
+ {
+  "id": "sent",
+  "at": "sent",
+  "delay": 1300,
+  "voice": "narrator",
+  "text": "It is split into short sentences. Numbers stay exactly as spoken."
+ },
+ {
+  "id": "confirm",
+  "at": "confirm",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "Money, doses and times need the customer's confirmation."
+ },
+ {
+  "id": "reply1",
+  "at": "reply",
+  "delay": 100,
+  "voice": "desk",
+  "text": "How much?"
+ },
+ {
+  "id": "reply2",
+  "at": "reply",
+  "delay": 1400,
+  "voice": "narrator",
+  "text": "Replies are spoken aloud at the desk."
+ },
+ {
+  "id": "repeat1",
+  "at": "repeat",
+  "delay": 100,
+  "voice": "desk",
+  "text": "Please repeat."
+ },
+ {
+  "id": "repeat2",
+  "at": "repeat",
+  "delay": 1500,
+  "voice": "narrator",
+  "text": "Please repeat alerts staff to slow down."
+ },
+ {
+  "id": "summary",
+  "at": "summary",
+  "delay": 100,
+  "voice": "narrator",
+  "text": "Both leave with a summary, to download or share on WhatsApp."
+ },
+ {
+  "id": "outro",
+  "at": "outro",
+  "delay": 400,
+  "voice": "narrator",
+  "text": "Numbers stay exact. Details are confirmed. No app needed. Text only."
+ }
+]

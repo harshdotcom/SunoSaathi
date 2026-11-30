@@ -1,0 +1,67 @@
+{
+ "staffStart": 129,
+ "customerStart": 16453,
+ "marks": [
+  {
+   "t": 650,
+   "label": "home"
+  },
+  {
+   "t": 9425,
+   "label": "desk"
+  },
+  {
+   "t": 12501,
+   "label": "qr"
+  },
+  {
+   "t": 18154,
+   "label": "scan"
+  },
+  {
+   "t": 18271,
+   "label": "joined"
+  },
+  {
+   "t": 23995,
+   "label": "speak"
+  },
+  {
+   "t": 24020,
+   "label": "review"
+  },
+  {
+   "t": 27324,
+   "label": "sent"
+  },
+  {
+   "t": 27329,
+   "label": "read"
+  },
+  {
+   "t": 34510,
+   "label": "confirm"
+  },
+  {
+   "t": 39775,
+   "label": "reply"
+  },
+  {
+   "t": 39841,
+   "label": "staffhears"
+  },
+  {
+   "t": 44500,
+   "label": "repeat"
+  },
+  {
+   "t": 49107,
+   "label": "summary"
+  },
+  {
+   "t": 53708,
+   "label": "end"
+  }
+ ],
+ "total": 55208
+}
